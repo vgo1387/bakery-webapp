@@ -1,0 +1,49 @@
+name: Scheduled Tasks
+
+on:
+  schedule:
+    # هر روز ساعت 6 صبح به وقت گیت‌هاب (UTC) = 9:30 صبح ایران
+    - cron: '0 6 * * *'
+  workflow_dispatch:  # اجرای دستی هم ممکنه
+
+jobs:
+  scheduled-cleanup:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run scheduled cleanup
+        run: python - <<'PYEOF'
+import os
+from app import app
+from models import db, Reservation
+from datetime import date, timedelta
+
+with app.app_context():
+    # پاک‌سازی رزروهای تحویل‌داده‌شده قدیمی‌تر از ۳۰ روز
+    cutoff = date.today() - timedelta(days=30)
+    old = Reservation.query.filter(
+        Reservation.status == 'delivered',
+        Reservation.created_at < cutoff
+    ).all()
+    count = len(old)
+    for r in old:
+        db.session.delete(r)
+    db.session.commit()
+    print(f'Cleaned up {count} old delivered reservations older than {cutoff}')
+
+    # گزارش روزانه: تعداد نوبت‌های فعال
+    from models import Reservation
+    active = Reservation.query.filter(Reservation.status.in_(['pending','ready'])).count()
+    print(f'Active reservations today: {active}')
+PYEOF
