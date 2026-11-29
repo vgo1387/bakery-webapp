@@ -20,6 +20,40 @@
 </header>
 {% endblock %}
 
+<!-- هیرو بنر گرم -->
+<style>
+.hero-banner {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: #fff;
+    padding: 1.1rem 1.2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+.hero-banner::before {
+    content: '🥖';
+    position: absolute;
+    right: -10px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 4rem;
+    opacity: 0.12;
+}
+.hero-banner::after {
+    content: '🥖';
+    position: absolute;
+    left: -10px; top: 50%;
+    transform: translateY(-50%) scaleX(-1);
+    font-size: 4rem;
+    opacity: 0.12;
+}
+.hero-banner h2 { font-size: 1.1rem; font-weight: 800; margin-bottom: 0.2rem; }
+.hero-banner p { font-size: 0.85rem; opacity: 0.9; }
+</style>
+<div class="hero-banner">
+    <h2>نان تازه، داغ از تنور 🔥</h2>
+    <p>روی نقشه نانوایی نزدیکت رو انتخاب کن و نوبت بگیر</p>
+</div>
+
 {% block content %}
 <div class="map-container">
     <div id="map" dir="ltr"></div>
