@@ -1,18 +1,19 @@
+/* ---------- Accent / CTA color override (from green to warm bread-orange) ---------- */
 :root {
-    --primary: #2d5016;
-    --primary-dark: #1f3a0e;
-    --primary-light: #4a7c2e;
-    --accent: #ff6b35;
-    --bg: #f5f7f5;
+    --primary: #c0682a;        /* نارنجی گرم نان — قبلاً سبز بود */
+    --primary-dark: #8B4a1a;
+    --primary-light: #d4883a;
+    --accent: #e87040;          /* برای کد تحویل و تأکید */
+    --bg: #fdf9f4;             /* کرم ملایم — کمی گرم‌تر */
     --card: #ffffff;
-    --text: #1c2318;
-    --text-light: #6b7366;
-    --border: #e4e9e2;
-    --success: #28a745;
-    --danger: #dc3545;
-    --info: #0b5ed7;
-    --warning: #ffc107;
-    --shadow: 0 4px 20px rgba(30, 45, 20, 0.08);
+    --text: #2b1f14;
+    --text-light: #8a7560;
+    --border: #eee3d6;
+    --success: #1e8a40;
+    --danger: #d43030;
+    --info: #2b6dd4;
+    --warning: #e8a020;
+    --shadow: 0 4px 20px rgba(100, 60, 20, 0.08);
     --radius: 16px;
 }
 
@@ -44,13 +45,13 @@ a { color: inherit; }
 .install-prompt:hover { background: var(--primary-dark); }
 
 .header {
-    background: var(--primary);
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
     color: white;
     padding: 0.85rem 1rem;
     position: sticky;
     top: 0;
     z-index: 100;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    box-shadow: 0 2px 12px rgba(100,60,20,0.18);
 }
 .header-content {
     max-width: 1200px;
@@ -116,7 +117,7 @@ a { color: inherit; }
     min-height: 420px;
     border-radius: 18px;
     overflow: hidden;
-    background: #e8f0e4;
+    background: #e8e0d4;
 }
 #map { width: 100%; height: 100%; position: relative; z-index: 1; }
 /* رفع باگ Leaflet در صفحات RTL: کاشی‌ها باید همیشه LTR محاسبه شوند */
@@ -165,14 +166,13 @@ a { color: inherit; }
 .bakery-card {
     background: #fff;
     border: 1px solid var(--border);
-    border-top: 3px solid transparent;
-    border-radius: 12px;
+    border-radius: 14px;
     padding: 0.9rem 1rem 0.9rem 0.9rem;
     cursor: pointer;
-    transition: box-shadow 0.2s, transform 0.2s;
+    transition: box-shadow 0.22s, transform 0.18s, border-color 0.2s;
 }
-.bakery-card:hover { box-shadow: 0 4px 14px rgba(0,0,0,0.1); transform: translateY(-2px); }
-.bakery-card.selected { border-top-color: var(--primary); background: #f0f6ec; }
+.bakery-card:hover { box-shadow: 0 6px 18px rgba(100,60,20,0.12); transform: translateY(-2px); }
+.bakery-card.selected { border-color: var(--primary); background: #fef6f0; border-top-color: var(--primary); }
 .bakery-card.type-share { border-top-color: var(--success); }
 .bakery-card.type-free { border-top-color: var(--danger); }
 .bakery-card.open-today { background: #f4f9f1; }
@@ -511,15 +511,18 @@ a { color: inherit; }
 .tab-icon { font-size: 1.25rem; line-height: 1.2; }
 .tab-label { font-size: 0.72rem; font-weight: 600; }
 
+/* ---------- Tab Bar active fill animation ---------- */
+.tab-item { transition: background 0.15s, color 0.15s; }
+
 /* ---------- Mini Header ---------- */
 .mini-header {
-    background: var(--primary);
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
     color: #fff;
     padding: 0.6rem 1rem;
     position: sticky;
     top: 0;
     z-index: 100;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    box-shadow: 0 2px 10px rgba(100,60,20,0.15);
 }
 .mini-header-content {
     max-width: 1200px;
